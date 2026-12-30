@@ -22,6 +22,7 @@ from sovabids.dicts import deep_merge_N,deep_get,nested_notation_to_tree
 from sovabids.parsers import parse_from_regex,parse_from_placeholder
 from sovabids.bids import update_dataset_description
 from sovabids.loggers import setup_logging
+from sovabids.provenance import format_versions_summary
 from sovabids.settings import SECTION_STRING
 from sovabids.heuristics import from_io_example
 
@@ -510,6 +511,7 @@ def apply_rules(source_path,bids_path,rules,mapping_path='',persist=True):
     LOGGER.info('')
     LOGGER.info(SECTION_STRING + ' START APPLY_RULES ' + SECTION_STRING)
     LOGGER.info(f"source_path={source_path} bids_path={bids_path} mapping={str(full_mapping_path)} ")
+    LOGGER.info(f"Software versions: {format_versions_summary()}")
 
     if isinstance(source_path,str):
         LOGGER.info(f"Obtaining list of files.")

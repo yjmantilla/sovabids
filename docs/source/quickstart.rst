@@ -118,8 +118,11 @@ Apply the mappings to produce the BIDS dataset.
 
 Open the *Convert* tab and click **Convert**. Logs stream in real time.
 
-The converted dataset will be at ``bids_path``. The CLI exits with a non-zero
-status code if any files failed, making it suitable for use in scripts and CI pipelines.
+The converted dataset will be at ``bids_path``. Conversion logs and software
+version provenance (Python, ``sovabids``, ``mne``, ``mne-bids``, and installed
+packages) are written under ``bids_path/code/sovabids/`` (``sovabids.log`` and
+``provenance.json``). The CLI exits with a non-zero status code if any files
+failed, making it suitable for use in scripts and CI pipelines.
 
 .. tip::
    **Incremental conversion**: files whose BIDS output already exists are skipped

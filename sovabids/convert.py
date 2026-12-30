@@ -9,6 +9,11 @@ from sovabids.dicts import deep_get
 from sovabids.rules import load_rules,apply_rules_to_single_file,_expand_path
 from sovabids.bids import update_dataset_description
 from sovabids.loggers import setup_logging
+from sovabids.provenance import (
+    collect_provenance,
+    format_versions_summary,
+    write_provenance,
+)
 from sovabids.settings import SECTION_STRING
 
 LOGGER = logging.getLogger(__name__)
@@ -54,6 +59,14 @@ def convert_them(mappings_input):
     LOGGER.info('')
     LOGGER.info(SECTION_STRING + ' START CONVERT_THEM ' + SECTION_STRING)
     LOGGER.info(f"source_path={source_path} bids_path={bids_path} mapping_file={str(mapping_file)} ")
+
+    provenance = collect_provenance()
+    LOGGER.info(f"Software versions: {format_versions_summary(provenance)}")
+    try:
+        provenance_path = write_provenance(bids_path, provenance=provenance)
+        LOGGER.info(f"Provenance written to: {provenance_path}")
+    except Exception:
+        LOGGER.warning(f"Could not write provenance file under {bids_path}", exc_info=True)
 
     LOGGER.info(f"Converting Individual Mappings")
     num_files = len(mappings['Individual'])
